@@ -104,7 +104,7 @@ export default function App() {
       'Content-Type': 'application/json',
       ...(token ? { 'Authorization': `Bearer ${token}` } : {})
     };
-    const response = await fetch(`http://localhost:5000/api${endpoint}`, { ...options, headers });
+    const response = await fetch(`https://privatetalk-backend.onrender.com/api${endpoint}`, { ...options, headers });
     const resData = await response.json();
     if (!response.ok) throw new Error(resData.error || 'Server connection error');
     return resData;
